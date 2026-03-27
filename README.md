@@ -2,10 +2,6 @@
 
 A high-performance, mobile-responsive UI framework built for Roblox scripts. Features a sleek **Emerald Green and Onyx** design system, professional animations, and a robust configuration handler.
 
-
-
-Must have Lua Expierence to follow along with the readme 
-you should have 0 problem making new tabs etc.
 ---
 
 ## 🛠️ Getting Started
@@ -19,40 +15,41 @@ local Flags = getgenv().Flags -- Central storage for all component states
 
 ---
 
-## 📐 Library Structure
-
-1. **Window**: The main vessel for your interface.
-2. **Tab**: Navigation categories along the top header.
-3. **Section**: Divided into Left and Right columns within each Tab.
-4. **Components**: Interactive elements like Toggles, Sliders, and Dropdowns.
-
----
-
-## 🏗️ Basic Example
+## 🏗️ Starter Boilerplate
+Copy and paste this to start your project immediately:
 
 ```lua
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/coplamn/legacyui/refs/heads/main/ui.lua"))()
+
 local Window = Library:Window({
-    Title = "THE BRONX",
+    Title = "LEGACY",
     Subtitle = ".XYZ",
     Size = UDim2.new(0, 680, 0, 460)
 })
 
-local MainTab = Window:Tab({ Name = "MAIN" })
+local MainTab = Window:Tab({ Name = "Main" })
 local PlayersSection = MainTab:Section({ Name = "Local Player", Side = "Left" })
 
 PlayersSection:Toggle({
-    Name = "No Jump Cooldown",
-    Flag = "NoJumpCooldown_Enabled",
+    Name = "Infinite Energy",
+    Flag = "Energy_Enabled",
     Default = false,
-    Callback = function(state)
-        print("Jump Cooldown:", state)
-    end
+    Callback = function(v) end
+})
+
+-- Load Settings Tab
+Library:Configs(Window)
+
+-- Send a notification
+Library.Notifications:Create({
+    Name = "Success: UI Loaded",
+    LifeTime = 3
 })
 ```
 
 ---
 
-## 🎨 Component API
+## 🎨 Component API Reference
 
 ### 🔘 Toggle
 Mobile-friendly ON/OFF text status.
@@ -73,8 +70,9 @@ Section:Slider({
     Flag = "WalkSpeed_Value",
     Min = 16,
     Max = 500,
-    Decimal = 1,
+    Increment = 1, -- Default is 1
     Default = 16,
+    Suffix = " studs/s",
     Callback = function(v) end
 })
 ```
@@ -82,13 +80,16 @@ Section:Slider({
 ### 📜 Dropdown
 Multi-select and search support.
 ```lua
-Section:Dropdown({
+local D = Section:Dropdown({
     Name = "Select Weapon",
     Flag = "SelectedWeapon",
     Options = {"M4A1", "Glock-17", "AK-47"},
     Default = "M4A1",
     Callback = function(v) end
 })
+
+-- Update options later:
+D.RefreshOptions({"Knife", "Pistol"})
 ```
 
 ### ⌨️ Keybind
@@ -107,10 +108,23 @@ Section:Keybind({
 Attaches to any component (usually a Label).
 ```lua
 Section:Label({ Name = "UI Accent" }):Colorpicker({
+    Flag = "AccentColor",
     Default = Color3.fromRGB(0, 255, 140),
     Callback = function(color)
         Library:RefreshTheme("accent", color)
     end
+})
+```
+
+### 📝 Textbox
+Input field with accent glow underline.
+```lua
+Section:Textbox({
+    Name = "Username:",
+    Flag = "Username_Input",
+    Placeholder = "Enter name...",
+    Default = "",
+    Callback = function(v) end
 })
 ```
 
@@ -124,7 +138,7 @@ To enable it, simply call:
 ```lua
 Library:Configs(Window)
 ```
-- **Local Storage**: Configs are saved in root/Legacy/configs/ as `.cfg` (JSON).
+- **Local Storage**: Configs are saved in `root/Legacy/configs/` as `.cfg` (JSON).
 - **Auto-Loading**: The system handles Color3 and Enum types automatically.
 
 ---
